@@ -1,0 +1,7 @@
+jupyter
+pandas
+textblob
+psycopg2-binary 
+sqlalchemy
+kafka-python
+requests
