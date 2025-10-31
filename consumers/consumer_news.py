@@ -14,5 +14,10 @@ consumer = KafkaConsumer(
 for message in consumer:
     data = message.value
     df = pd.DataFrame([data])
+    if 'timestamp' in df.columns:
+        df['timestamp'] = pd.to_datetime(df['timestamp'])
+    if 'sentiment_score' in df.columns:
+        df['sentiment_score'] = pd.to_numeric(df['sentiment_score'], errors='coerce')
+
     df.to_sql('crypto_news', engine, if_exists='append', index=False)
     print("Inserted into DB:", data)

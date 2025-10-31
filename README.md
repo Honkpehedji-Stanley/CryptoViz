@@ -1,6 +1,6 @@
 # CryptoViz
 
-Système de streaming de données en temps réel pour la collecte, le traitement et l'analyse de données de cryptomonnaies avec Kafka, PostgreSQL et Docker.
+            Système de streaming de données en temps réel pour la collecte, le traitement et l'analyse de données de cryptomonnaies avec Kafka, PostgreSQL et Docker.
 
 ## Table des matières
 
@@ -156,7 +156,11 @@ docker-compose logs -f consumer_news
 
 ### Accéder à PostgreSQL
 ```bash
-docker-compose exec postgres psql -U postgres -d crypto_db
+# Depuis l'hôte (port mappé)
+psql "postgresql://postgres:postgres@localhost:5434/crypto_db"
+
+# Depuis le container (exemple)
+docker compose exec postgres psql -U postgres -d crypto_db
 ```
 
 Exemples de requêtes SQL :
@@ -269,10 +273,10 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-**Note** : Modifier l'URL de connexion PostgreSQL dans les notebooks :
+**Note** : Modifier l'URL de connexion PostgreSQL dans les notebooks (si vous utilisez la connection depuis l'hôte) :
 ```python
-# Pour connexion locale vers le container
-engine = create_engine("postgresql+psycopg2://postgres:postgres@localhost:5433/crypto_db")
+# Pour connexion locale vers le container (port hôte mappé)
+engine = create_engine("postgresql+psycopg2://postgres:postgres@localhost:5434/crypto_db")
 ```
 
 ## Configuration avancée

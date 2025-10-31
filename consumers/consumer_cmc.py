@@ -13,6 +13,13 @@ consumer = KafkaConsumer(
 
 for message in consumer:
     data = message.value
+    # Normalize types before inserting
     df = pd.DataFrame([data])
+    if 'timestamp' in df.columns:
+        df['timestamp'] = pd.to_datetime(df['timestamp'])
+    for col in ['price', 'market_cap']:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors='coerce')
+
     df.to_sql('cmc_prices', engine, if_exists='append', index=False)
     print("Inserted into DB:", data)
